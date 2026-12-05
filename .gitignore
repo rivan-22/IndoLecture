@@ -1,0 +1,29 @@
+# Local AI models (large weights, keep outside git)
+model/
+models/
+
+# Python backend
+backend/.venv/
+backend/__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+*.db
+*.db-shm
+*.db-wal
+backend/data/
+backend/build/
+backend/dist/
+
+# Node / Electron desktop
+desktop/node_modules/
+desktop/dist/
+desktop/dist-electron/
+desktop/release/
+desktop/.vite/
+
+# macOS / IDE
+.DS_Store
+*.log
+.env
+.env.local
