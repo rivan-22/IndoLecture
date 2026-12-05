@@ -1,0 +1,49 @@
+appId: id.edu.indolecture.caption
+productName: IndoLecture Caption
+directories:
+  output: release
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - "!backend/.venv/**"
+  - "!model/**"
+  - "!models/**"
+
+mac:
+  category: public.app-category.education
+  target:
+    - target: dmg
+      arch:
+        - arm64
+    - target: zip
+      arch:
+        - arm64
+  hardenedRuntime: false
+  extendInfo:
+    NSMicrophoneUsageDescription: "IndoLecture Caption needs microphone access to transcribe Indonesian lectures locally in real time."
+    LSApplicationCategoryType: "public.app-category.education"
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: "${productName}-${version}-win-${arch}-${target}.${ext}"
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: IndoLecture Caption
+
+# Important distribution rules:
+# 1. Keep the ~922 MB fine-tuned model folder external (`model/whisper-small-id/` or INDOLECTURE_MODEL_PATH).
+# 2. Do NOT bundle a developer `.venv` inside the installer.
+# 3. For standalone backend executables, build PyInstaller natively on the target OS
+#    (macOS ARM64 on macOS; Windows x64 on Windows) — never copy binaries across OSes.

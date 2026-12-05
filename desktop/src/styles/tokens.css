@@ -1,0 +1,45 @@
+/* Centralized formal monochrome design tokens for IndoLecture Caption */
+
+:root {
+  /* Core monochrome surfaces */
+  --bg-main: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --bg-hover: #eeeeee;
+  --bg-active: #e8e8e8;
+
+  /* Typography colors */
+  --text-primary: #111111;
+  --text-secondary: #666666;
+  --text-muted: #888888;
+
+  /* Borders */
+  --border-default: #dddddd;
+  --border-strong: #c8c8c8;
+
+  /* Primary interactive controls */
+  --btn-primary-bg: #171717;
+  --btn-primary-hover: #2e2e2e;
+  --btn-primary-text: #ffffff;
+
+  /* Restrained semantic status tokens */
+  --status-success: #15803d;
+  --status-warning: #b45309;
+  --status-error: #b91c1c;
+  --status-error-bg: #fef2f2;
+  --status-error-border: #fecaca;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Mono', Consolas, Menlo, monospace;
+
+  --text-page-title: 24px;
+  --text-section-heading: 16px;
+  --text-body: 14px;
+  --text-meta: 12px;
+
+  /* Radii & Spacing */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --space-page: 28px;
+}

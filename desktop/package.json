@@ -1,0 +1,45 @@
+{
+  "name": "indolecture-caption-desktop",
+  "version": "0.2.0",
+  "private": true,
+  "description": "IndoLecture Caption — Local real-time Indonesian lecture captioning desktop app for macOS and Windows",
+  "main": "dist-electron/main.cjs",
+  "scripts": {
+    "dev": "npm run build:electron && concurrently -k -n vite,electron -c gray,white \"npm run dev:vite\" \"wait-on http://127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "dev:mac": "npm run dev",
+    "dev:win": "npm run dev",
+    "dev:vite": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build:electron": "node scripts/build-electron.mjs",
+    "build:renderer": "vite build",
+    "build": "npm run typecheck && npm run build:electron && npm run build:renderer",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "start": "npm run build && electron .",
+    "package:mac": "npm run build && electron-builder --mac --arm64 --publish never",
+    "package:win": "npm run build && electron-builder --win --x64 --publish never",
+    "package:win:nsis": "npm run build && electron-builder --win nsis --x64 --publish never",
+    "package:win:portable": "npm run build && electron-builder --win portable --x64 --publish never"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.0",
+    "cross-env": "^7.0.3",
+    "electron": "^34.2.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.24.2",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "wait-on": "^8.0.1"
+  }
+}
